@@ -1,6 +1,8 @@
 import { MongoClient } from 'mongodb'
-const client = new MongoClient(process.env.MONGO_URI!)
+const uri = process.env.MONGO_URI || 'mongodb://localhost:27017'
+const dbName = process.env.MONGO_DB || 'bancoaula'
+const client = new MongoClient(uri)
 await client.connect()
-const db = client.db(process.env.MONGO_DB!)
+const db = client.db(dbName)
 
 export { db }
